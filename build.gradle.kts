@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.makoto"
-version = "1.0.3"
+version = "1.0.4"
 
 repositories {
     mavenCentral()
@@ -33,7 +33,8 @@ intellijPlatform {
         }
 
         changeNotes = """
-            Initial version
+            Fix project scanner skipping projects when root directory contains .idea.
+            Add project detection for Node.js, Go, Rust, Python, and C/C++.
         """.trimIndent()
     }
 
