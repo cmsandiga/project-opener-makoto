@@ -20,14 +20,9 @@ final class ProjectDiscoveryService {
         "CMakeLists.txt"
     )
 
-    fun findProjects(searchPattern: String): List<ProjectInfo> {
-        val settings = ProjectOpenerSettings.getInstance()
-        val rootPaths = settings.projectsRootPaths
-        if (rootPaths.isEmpty()) return emptyList()
-
+    fun findProjectsInRoots(rootDirs: List<File>, searchPattern: String): List<ProjectInfo> {
         val allProjects = mutableListOf<ProjectInfo>()
-        for (rootPath in rootPaths) {
-            val rootDir = File(rootPath)
+        for (rootDir in rootDirs) {
             if (!rootDir.exists() || !rootDir.isDirectory) continue
             scanForProjects(rootDir, rootDir, allProjects)
         }
@@ -44,8 +39,23 @@ final class ProjectDiscoveryService {
             .sortedBy { it.name.lowercase() }
     }
 
+    fun findProjects(searchPattern: String): List<ProjectInfo> {
+        val settings = ProjectOpenerSettings.getInstance()
+        val rootPaths = settings.projectsRootPaths
+        if (rootPaths.isEmpty()) return emptyList()
+        return findProjectsInRoots(rootPaths.map { File(it) }, searchPattern)
+    }
+
     private fun scanForProjects(rootDir: File, currentDir: File, result: MutableList<ProjectInfo>, depth: Int = 0) {
-        if (currentDir != rootDir && isProjectDirectory(currentDir)) {
+        // Direct children of root are always projects (skip hidden/build dirs)
+        if (depth == 1) {
+            if (!currentDir.name.startsWith(".") && currentDir.name !in listOf("node_modules", "build", "target")) {
+                result.add(ProjectInfo(name = currentDir.name, path = currentDir.absolutePath))
+            }
+            return
+        }
+        // Deeper levels require a project indicator
+        if (depth > 1 && isProjectDirectory(currentDir)) {
             result.add(ProjectInfo(name = currentDir.name, path = currentDir.absolutePath))
             return
         }
