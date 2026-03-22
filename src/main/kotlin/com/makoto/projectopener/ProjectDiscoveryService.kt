@@ -12,7 +12,12 @@ final class ProjectDiscoveryService {
         "build.gradle.kts",
         "pom.xml",
         "settings.gradle",
-        "settings.gradle.kts"
+        "settings.gradle.kts",
+        "package.json",
+        "go.mod",
+        "Cargo.toml",
+        "pyproject.toml",
+        "CMakeLists.txt"
     )
 
     fun findProjects(searchPattern: String): List<ProjectInfo> {
