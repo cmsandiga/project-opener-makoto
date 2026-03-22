@@ -12,7 +12,12 @@ final class ProjectDiscoveryService {
         "build.gradle.kts",
         "pom.xml",
         "settings.gradle",
-        "settings.gradle.kts"
+        "settings.gradle.kts",
+        "package.json",
+        "go.mod",
+        "Cargo.toml",
+        "pyproject.toml",
+        "CMakeLists.txt"
     )
 
     fun findProjects(searchPattern: String): List<ProjectInfo> {
@@ -40,7 +45,7 @@ final class ProjectDiscoveryService {
     }
 
     private fun scanForProjects(rootDir: File, currentDir: File, result: MutableList<ProjectInfo>, depth: Int = 0) {
-        if (isProjectDirectory(currentDir)) {
+        if (currentDir != rootDir && isProjectDirectory(currentDir)) {
             result.add(ProjectInfo(name = currentDir.name, path = currentDir.absolutePath))
             return
         }
