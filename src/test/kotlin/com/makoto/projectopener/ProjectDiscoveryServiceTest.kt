@@ -84,4 +84,77 @@ class ProjectDiscoveryServiceTest {
         assertEquals(1, results.size)
         assertEquals("my-project", results[0].name)
     }
+
+    @Test
+    fun childrenOfDepth1AreNotScanned() {
+        val root = tempFolder.newFolder("root")
+        val project = File(root, "my-project").apply { mkdir() }
+        File(project, "sub-module").apply { mkdir(); File(this, "build.gradle").createNewFile() }
+
+        val results = scan(root)
+        val names = results.map { it.name }
+
+        assertEquals(1, results.size)
+        assertEquals("my-project", names[0])
+        assertFalse(names.contains("sub-module"))
+    }
+
+    @Test
+    fun filterByName() {
+        val root = tempFolder.newFolder("root")
+        File(root, "alpha").mkdir()
+        File(root, "beta").mkdir()
+        File(root, "gamma").mkdir()
+
+        val results = scan(root, pattern = "alp")
+
+        assertEquals(1, results.size)
+        assertEquals("alpha", results[0].name)
+    }
+
+    @Test
+    fun filterByPath() {
+        val root = tempFolder.newFolder("mycode")
+        File(root, "project").mkdir()
+
+        val results = scan(root, pattern = "mycode")
+
+        assertEquals(1, results.size)
+        assertEquals("project", results[0].name)
+    }
+
+    @Test
+    fun resultsDeduplicatedAndSorted() {
+        val root = tempFolder.newFolder("root")
+        File(root, "zebra").mkdir()
+        File(root, "alpha").mkdir()
+        File(root, "middle").mkdir()
+
+        val results = scan(root, root)
+        val names = results.map { it.name }
+
+        assertEquals(3, results.size)
+        assertEquals(listOf("alpha", "middle", "zebra"), names)
+    }
+
+    @Test
+    fun emptyRootReturnsEmpty() {
+        val root = tempFolder.newFolder("empty-root")
+
+        val results = scan(root)
+
+        assertTrue(results.isEmpty())
+    }
+
+    @Test
+    fun nonExistentRootSkipped() {
+        val validRoot = tempFolder.newFolder("valid")
+        File(validRoot, "my-project").mkdir()
+        val fakeRoot = File(tempFolder.root, "does-not-exist")
+
+        val results = scan(fakeRoot, validRoot)
+
+        assertEquals(1, results.size)
+        assertEquals("my-project", results[0].name)
+    }
 }
