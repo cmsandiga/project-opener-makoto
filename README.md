@@ -10,7 +10,7 @@ This plugin was inspired by [Project Opener](https://plugins.jetbrains.com/plugi
 
 - **Speed search**: Type to filter projects instantly by name
 - **Configurable roots**: Scan multiple directories (e.g. `~/code`, `~/dev`, `~/IdeaProjects`)
-- **Project detection**: Recognizes Gradle, Maven, and IntelliJ projects automatically
+- **Project detection**: Recognizes Gradle, Maven, IntelliJ, Node.js, Go, Rust, Python, and C/C++ projects automatically
 - **Force new window**: Option to always open projects in a new IDE window
 - **Centered popup**: The search dialog opens centered in the IDE window
 - **Cross-platform shortcut**: Works on Windows, Linux, and macOS
@@ -61,6 +61,11 @@ The plugin scans up to 3 levels deep and recognizes projects containing any of:
 | `settings.gradle` | Gradle multi-module |
 | `settings.gradle.kts` | Gradle multi-module (Kotlin) |
 | `pom.xml` | Maven |
+| `package.json` | Node.js |
+| `go.mod` | Go |
+| `Cargo.toml` | Rust |
+| `pyproject.toml` | Python |
+| `CMakeLists.txt` | C/C++ |
 
 ## Compatibility
 
