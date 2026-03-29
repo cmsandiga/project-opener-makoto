@@ -58,7 +58,7 @@ class GoToProjectAction : DumbAwareAction() {
                 }
             })
             .setNamerForFiltering { it.name }
-            .setItemChosenCallback { openProject(it.path, forceNewWindow) }
+            .setItemChosenCallback { openProject(it.path, forceNewWindow, project) }
             .setRequestFocus(true)
             .setFilterAlwaysVisible(true)
             .createPopup()
@@ -70,8 +70,8 @@ class GoToProjectAction : DumbAwareAction() {
         }
     }
 
-    private fun openProject(path: String, forceNewWindow: Boolean) {
+    private fun openProject(path: String, forceNewWindow: Boolean, currentProject: com.intellij.openapi.project.Project?) {
         val file = Paths.get(path).normalize()
-        ProjectUtil.openOrImport(file, null, forceNewWindow)
+        ProjectUtil.openOrImport(file, currentProject, forceNewWindow)
     }
 }

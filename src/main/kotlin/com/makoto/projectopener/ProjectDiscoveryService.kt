@@ -74,3 +74,4 @@ final class ProjectDiscoveryService {
             com.intellij.openapi.application.ApplicationManager.getApplication().getService(ProjectDiscoveryService::class.java)
     }
 }
+
